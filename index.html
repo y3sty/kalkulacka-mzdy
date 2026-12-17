@@ -6,7 +6,8 @@
 <meta name="description" content="Výpočet čisté měsíční mzdy v ČR s oddělenou hrubou odměnou.">
 <style>
 :root{color-scheme:light;--text:#152a27;--muted:#47635d;--line:#c7d9d4;--green:#006454;--paper:#f0f7f4;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.5 system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:clamp(1rem,5vw,3rem)}header{margin-bottom:1.75rem}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.05em;margin:.4rem 0}h2{font-size:1.15rem;margin:0 0 1rem}.tag{font-size:.8rem;font-weight:750;color:var(--green);letter-spacing:.1em;text-transform:uppercase}p{margin:.5rem 0}header p,.hint,footer{color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1.12fr;gap:1rem;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,1.65rem)}.field{display:block;font-weight:700;margin:0 0 1rem}.inputwrap{display:flex;align-items:center;margin-top:.35rem;border:1px solid #76968e;border-radius:.65rem;overflow:hidden;padding-right:.8rem;font-weight:500}.inputwrap:focus-within{outline:2px solid var(--green);outline-offset:2px}.inputwrap input{width:100%;min-width:0;padding:.6rem .8rem;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:1.15rem}.check{display:flex;align-items:flex-start;gap:.55rem;margin:.75rem 0}.check input{accent-color:var(--green);width:1.1rem;height:1.1rem;flex:none;margin:.2rem 0 0}.hint,footer{font-size:.88rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}summary+.hint{margin:.6rem 0}a{color:var(--green);text-underline-offset:.2em}.hero{background:#063c34;color:#fff;padding:1rem 1.2rem;border-radius:.8rem}.hero strong{display:block;font-size:clamp(1.7rem,5.5vw,2.7rem);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.hero p{color:#d5eee8}.rows{margin:1rem 0 0}.rows div{display:flex;justify-content:space-between;gap:.6rem;padding:.38rem 0;border-bottom:1px solid var(--line)}dd{text-align:right;font-weight:700;margin:0;font-variant-numeric:tabular-nums}footer{margin-top:1.2rem}.error{color:#a12722;font-weight:650}a:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--green);outline-offset:3px}[hidden]{display:none!important}@media(max-width:680px){.layout{grid-template-columns:1fr}}
-.langs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}.langs button{font:inherit;font-weight:650;color:var(--green);border:1px solid #76968e;border-radius:.65rem;background:var(--white);padding:.35rem .75rem;min-height:44px;cursor:pointer}.langs button[aria-pressed=true]{background:var(--green);color:white}.langs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}</style>
+.langs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}.langs button{font:inherit;font-weight:650;color:var(--green);border:1px solid #76968e;border-radius:.65rem;background:var(--white);padding:.35rem .75rem;min-height:44px;cursor:pointer}.langs button[aria-pressed=true]{background:var(--green);color:white}.langs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}.days{margin-top:1rem}.daygrid,.dayresult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.daygrid{margin-top:1rem}.daygrid .field{margin:0}.dayresult{margin-top:1rem}.dayBreakdown{font-size:.875rem}@media(max-width:520px){.daygrid,.dayresult{grid-template-columns:1fr}}
+</style>
 </head>
 <body><main>
 <header><div class="langs" role="group" aria-label="Jazyk / Язык"><button id="cs" type="button" lang="cs" aria-pressed="true">Česky</button><button id="ru" type="button" lang="ru" aria-pressed="false">Русский</button></div><span class="tag"><span data-i="0">Česko · Pracovní poměr · 2026</span></span><h1><span data-i="1">Kalkulačka čisté mzdy</span></h1><p><span data-i="2">Zjisti, kolik dostaneš na účet a kolik z hrubého bonusu opravdu zůstane.</span></p></header>
@@ -31,6 +32,25 @@
 <div><dt><span data-i="17">Čistá mzda bez bonusu</span></dt><dd id="baseNet">—</dd></div>
 </dl><p id="minimumNote" class="hint" hidden></p></section>
 </div>
+<section id="days" class="card days" aria-labelledby="daysTitle">
+<h2 id="daysTitle"><span data-i="25">Samostatný výpočet podle dnů</span></h2><p class="hint"><span data-i="26">Použij měsíční mzdu za plný počet stejně dlouhých pracovních dnů. Nevyplněné dny se neproplácejí. Režim 60 % je poměrná část mzdy, nikoli výpočet náhrady při nemoci.</span></p>
+<div class="daygrid">
+<label class="field"><span data-i="27">Hrubá mzda za plný měsíc</span><span class="inputwrap"><input id="daySalary" type="text" inputmode="numeric" placeholder="40 000" autocomplete="off" maxlength="24"><span aria-hidden="true">Kč</span></span></label>
+<label class="field"><span data-i="28">Plánované pracovní dny v měsíci</span><span class="inputwrap"><input id="planned" type="text" inputmode="numeric" placeholder="20" autocomplete="off" maxlength="2"></span></label>
+<label class="field"><span data-i="29">Dny placené na 100 %</span><span class="inputwrap"><input id="fullDays" type="text" inputmode="numeric" placeholder="0" autocomplete="off" maxlength="2"></span></label>
+<label class="field"><span data-i="30">Dny placené na 60 %</span><span class="inputwrap"><input id="reducedDays" type="text" inputmode="numeric" placeholder="0" autocomplete="off" maxlength="2"></span></label>
+</div>
+<p id="dayError" class="error" role="status" hidden></p>
+<div class="dayresult" aria-live="polite" aria-atomic="true">
+<div class="hero"><span><span data-i="31">Hrubá mzda podle dnů</span></span><strong id="dayGross">—</strong><p id="dayBreakdown"></p></div>
+<div class="hero"><span><span data-i="32">Orientační čistá mzda podle dnů</span></span><strong id="dayNet">—</strong><p id="dayTopUp" hidden></p></div>
+</div>
+<details><summary><span data-i="33">Nastavení pro čistou mzdu podle dnů</span></summary>
+<label class="check"><input id="dayCredit" type="checkbox" checked><span><span data-i="6">Podepsané Prohlášení poplatníka</span> <small><span data-i="7">(sleva 2 570 Kč měsíčně)</span></small></span></label>
+<label class="check"><input id="dayMin" type="checkbox" checked><span data-i="9">Dopočítat zdravotní pojištění do minimálního základu, pokud je mzda nižší než 22 400 Kč</span></label>
+<label class="field"><span data-i="10">Základ pro sociální pojištění od ledna před touto výplatou</span><span class="inputwrap"><input id="dayPrevious" type="text" inputmode="numeric" placeholder="0" autocomplete="off" maxlength="24"><span aria-hidden="true">Kč</span></span></label>
+<p class="hint"><span data-i="11">Vyplň jen při přiblížení k ročnímu stropu 2 350 416 Kč u stejného zaměstnavatele.</span></p>
+</details><p class="hint"><span data-i="34">Ke hrubé mzdě se bonus v tomto bloku nepřičítá. Čistá mzda používá běžné měsíční odvody; skutečná výplata se může lišit.</span></p></section>
 <footer><p><span data-i="19">Orientační výpočet pro běžný pracovní poměr za celý měsíc. Bonus je běžná peněžní odměna ve stejné výplatě. Nezapočítává zvýhodnění na děti, jiné slevy, benefity ani další srážky.</span> <span data-i="18">Výpočet není určený pro DPP, DPČ, zaměstnání malého rozsahu ani neúplný měsíc.</span> <span data-i="20">Částky se nikam neposílají ani neukládají.</span></p>
 <p><span data-i="21">Zdroje:</span> <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/zamestnanci-zamestnavatele/obecne-informace"><span data-i="22">Finanční správa</span></a> · <a href="https://www.cssz.cz/web/cz/vyse-a-sazba"><span data-i="23">ČSSZ: sazby</span></a> · <a href="https://www.cssz.cz/web/cz/maximalni-vymerovaci-zaklad"><span data-i="24">ČSSZ: strop</span></a> · <a href="https://www.vzp.cz/platci/informace/povinnosti-platcu-metodika/2-4-platce-pojistneho-zamestnavatel">VZP</a> · <a href="https://ppropo.mpsv.cz/xviii1minimalnimzdaanejnizsiurov">MPSV</a></p></footer>
 </main>
@@ -56,7 +76,8 @@ function amount(value) {
 const el = id => document.getElementById(id);
 const czk = new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0});
 const strings = {"Zadej nezápornou částku v celých korunách (nejvýše 9 číslic).": "Введи неотрицательную сумму в целых кронах (не более 9 цифр).", "Zadej i hrubou mzdu bez bonusu. Pokud je nulová, napiš 0.": "Введи зарплату без премии. Если её нет, укажи 0.", "Záloha na daň": "Аванс по подоходному налогу", "Výsledek se zobrazí po opravě částky.": "Результат появится после исправления суммы.", "Zadej hrubou mzdu a případný bonus.": "Введи зарплату до вычетов и, если есть, премию.", "Srážková daň": "Удерживаемый налог", "Záloha na daň po slevě": "Аванс по подоходному налогу с учётом льготы", "Bez bonusu v této výplatě.": "В этой выплате нет премии.", "Bonus zvýší čistou výplatu o {n}.": "Премия увеличит сумму на руки на {n}.", "Kvůli zaokrouhlení je čistá výplata o {n} nižší než bez bonusu.": "Из-за округления сумма на руки ниже на {n}, чем без премии.", "Po zaokrouhlení je čistá výplata stejná jako bez bonusu.": "После округления сумма на руки такая же, как без премии.", "Zdravotní zahrnuje doplatek do minima {n}.": "Медицинская страховка включает доплату до минимума: {n}."};
-const labels = [["Česko · Pracovní poměr · 2026", "Чехия · Трудовой договор · 2026"], ["Kalkulačka čisté mzdy", "Калькулятор зарплаты"], ["Zjisti, kolik dostaneš na účet a kolik z hrubého bonusu opravdu zůstane.", "Узнай, сколько получишь на руки и сколько останется от премии."], ["Zadej částky", "Введи суммы"], ["Hrubá měsíční mzda bez bonusu", "Месячная зарплата до вычетов, без премии"], ["Hrubý bonus / prémie", "Премия до вычетов"], ["Podepsané Prohlášení poplatníka", "У работодателя подписано заявление для расчёта налога (Prohlášení poplatníka)"], ["(sleva 2 570 Kč měsíčně)", "(льгота: до 2 570 Kč в месяц)"], ["Další nastavení", "Дополнительные настройки"], ["Dopočítat zdravotní pojištění do minimálního základu, pokud je mzda nižší než 22 400 Kč", "Доплачивать медицинскую страховку до минимума при зарплате ниже 22 400 Kč"], ["Základ pro sociální pojištění od ledna před touto výplatou", "База для социальных взносов с января до этой выплаты"], ["Vyplň jen při přiblížení k ročnímu stropu 2 350 416 Kč u stejného zaměstnavatele.", "Заполняй только вблизи годового лимита 2 350 416 Kč у того же работодателя."], ["Výsledek za měsíc", "Итог за месяц"], ["Čistá mzda včetně bonusu", "Зарплата на руки с премией"], ["Hrubá mzda včetně bonusu", "Сумма до вычетов с премией"], ["Sociální pojištění", "Социальные взносы"], ["Zdravotní pojištění", "Медицинская страховка"], ["Čistá mzda bez bonusu", "Зарплата на руки без премии"], ["Výpočet není určený pro DPP, DPČ, zaměstnání malého rozsahu ani neúplný měsíc.", "Расчёт не предназначен для договоров DPP, DPČ, работы малого объёма или неполного месяца."], ["Orientační výpočet pro běžný pracovní poměr za celý měsíc. Bonus je běžná peněžní odměna ve stejné výplatě. Nezapočítává zvýhodnění na děti, jiné slevy, benefity ani další srážky.", "Ориентировочный расчёт по обычному трудовому договору за полный месяц. Премия считается денежной выплатой вместе с зарплатой. Льготы на детей, другие налоговые скидки, льготы работодателя и прочие удержания не учтены."], ["Částky se nikam neposílají ani neukládají.", "Суммы никуда не отправляются и не сохраняются."], ["Zdroje:", "Источники:"], ["Finanční správa", "Налоговая служба"], ["ČSSZ: sazby", "ČSSZ: ставки"], ["ČSSZ: strop", "ČSSZ: лимит"]];
+const labels = [["Česko · Pracovní poměr · 2026", "Чехия · Трудовой договор · 2026"], ["Kalkulačka čisté mzdy", "Калькулятор зарплаты"], ["Zjisti, kolik dostaneš na účet a kolik z hrubého bonusu opravdu zůstane.", "Узнай, сколько получишь на руки и сколько останется от премии."], ["Zadej částky", "Введи суммы"], ["Hrubá měsíční mzda bez bonusu", "Месячная зарплата до вычетов, без премии"], ["Hrubý bonus / prémie", "Премия до вычетов"], ["Podepsané Prohlášení poplatníka", "У работодателя подписано заявление для расчёта налога (Prohlášení poplatníka)"], ["(sleva 2 570 Kč měsíčně)", "(льгота: до 2 570 Kč в месяц)"], ["Další nastavení", "Дополнительные настройки"], ["Dopočítat zdravotní pojištění do minimálního základu, pokud je mzda nižší než 22 400 Kč", "Доплачивать медицинскую страховку до минимума при зарплате ниже 22 400 Kč"], ["Základ pro sociální pojištění od ledna před touto výplatou", "База для социальных взносов с января до этой выплаты"], ["Vyplň jen při přiblížení k ročnímu stropu 2 350 416 Kč u stejného zaměstnavatele.", "Заполняй только вблизи годового лимита 2 350 416 Kč у того же работодателя."], ["Výsledek za měsíc", "Итог за месяц"], ["Čistá mzda včetně bonusu", "Зарплата на руки с премией"], ["Hrubá mzda včetně bonusu", "Сумма до вычетов с премией"], ["Sociální pojištění", "Социальные взносы"], ["Zdravotní pojištění", "Медицинская страховка"], ["Čistá mzda bez bonusu", "Зарплата на руки без премии"], ["Výpočet není určený pro DPP, DPČ, zaměstnání malého rozsahu ani neúplný měsíc.", "Расчёт не предназначен для договоров DPP, DPČ, работы малого объёма или неполного месяца."], ["Orientační výpočet pro běžný pracovní poměr za celý měsíc. Bonus je běžná peněžní odměna ve stejné výplatě. Nezapočítává zvýhodnění na děti, jiné slevy, benefity ani další srážky.", "Ориентировочный расчёт по обычному трудовому договору за полный месяц. Премия считается денежной выплатой вместе с зарплатой. Льготы на детей, другие налоговые скидки, льготы работодателя и прочие удержания не учтены."], ["Částky se nikam neposílají ani neukládají.", "Суммы никуда не отправляются и не сохраняются."], ["Zdroje:", "Источники:"], ["Finanční správa", "Налоговая служба"], ["ČSSZ: sazby", "ČSSZ: ставки"], ["ČSSZ: strop", "ČSSZ: лимит"], ["Samostatný výpočet podle dnů", "Отдельный расчёт по дням"], ["Použij měsíční mzdu za plný počet stejně dlouhých pracovních dnů. Nevyplněné dny se neproplácejí. Režim 60 % je poměrná část mzdy, nikoli výpočet náhrady při nemoci.", "Укажи оклад за полный месяц при одинаковой продолжительности рабочих дней. Остальные дни считаются неоплаченными. 60% здесь означает долю оклада, а не расчёт больничных."], ["Hrubá mzda za plný měsíc", "Оклад до вычетов за полный месяц"], ["Plánované pracovní dny v měsíci", "Рабочих дней по графику за месяц"], ["Dny placené na 100 %", "Дней с оплатой 100%"], ["Dny placené na 60 %", "Дней с оплатой 60%"], ["Hrubá mzda podle dnů", "Начислено за дни до вычетов"], ["Orientační čistá mzda podle dnů", "Примерная сумма на руки за дни"], ["Nastavení pro čistou mzdu podle dnů", "Настройки расчёта суммы на руки"], ["Ke hrubé mzdě se bonus v tomto bloku nepřičítá. Čistá mzda používá běžné měsíční odvody; skutečná výplata se může lišit.", "В этом блоке премия не прибавляется. Сумма на руки рассчитана по обычным месячным удержаниям и может отличаться от фактической выплаты."]];
+Object.assign(strings, {"Zadej pracovní dny v měsíci od 1 do 31.": "Укажи число рабочих дней в месяце от 1 до 31.", "Dny na 100 % a na 60 % zadej jako celá nezáporná čísla.": "Укажи количество дней по 100% и 60% целыми неотрицательными числами.", "Součet placených dnů nesmí překročit počet pracovních dnů v měsíci.": "Сумма оплачиваемых дней не может превышать число рабочих дней в месяце.", "Neproplacené pracovní dny: {n}": "Неоплаченных рабочих дней: {n}"});
 let language = 'cs';
 function tr(cs, value='') { return (language === 'ru' ? strings[cs] ?? cs : cs).replace('{n}',value); }
 function setLanguage(next) {
@@ -68,6 +89,7 @@ function setLanguage(next) {
   el('ru').setAttribute('aria-pressed',String(next === 'ru'));
   el('salary').placeholder = next === 'ru' ? 'например, 40 000' : 'např. 40 000';
   render();
+  renderDays();
 }
 function render() {
   const fields = ['salary','bonus','previous'];
@@ -101,6 +123,42 @@ function render() {
     el('minimumNote').textContent = tr('Zdravotní zahrnuje doplatek do minima {n}.',czk.format(full.topUp));
   }
 }
+function calculateDays(monthly, planned, fullDays, reducedDays) {
+  return Math.round(monthly * (5 * fullDays + 3 * reducedDays) / (5 * planned));
+}
+function renderDays() {
+  const wage = el('daySalary').value.trim(), total = el('planned').value.trim();
+  const monthly = amount(wage), prev = amount(el('dayPrevious').value);
+  const planned = amount(total), full = amount(el('fullDays').value), reduced = amount(el('reducedDays').value);
+  const badPlan = total && (!/^\d{1,2}$/.test(total) || planned < 1 || planned > 31);
+  const invalidDays = ![full,reduced].every(n=>Number.isInteger(n) && n >= 0);
+  const tooMany = !badPlan && !!total && !invalidDays && full + reduced > planned;
+  const badWage = Number.isNaN(monthly) || Number.isNaN(prev);
+  const problem = badWage ? tr('Zadej nezápornou částku v celých korunách (nejvýše 9 číslic).')
+    : badPlan ? tr('Zadej pracovní dny v měsíci od 1 do 31.')
+    : invalidDays ? tr('Dny na 100 % a na 60 % zadej jako celá nezáporná čísla.')
+    : tooMany ? tr('Součet placených dnů nesmí překročit počet pracovních dnů v měsíci.') : '';
+  [['daySalary',Number.isNaN(monthly)],['dayPrevious',Number.isNaN(prev)],['planned',!!badPlan],['fullDays',Number.isNaN(full)||tooMany],['reducedDays',Number.isNaN(reduced)||tooMany]]
+    .forEach(([id,bad])=>el(id).setAttribute('aria-invalid',String(bad)));
+  el('dayError').hidden = !problem;
+  el('dayError').textContent = problem;
+  el('dayTopUp').hidden = true;
+  if (problem || !wage || !total || (!el('fullDays').value.trim() && !el('reducedDays').value.trim())) {
+    el('dayGross').textContent = el('dayNet').textContent = '—';
+    el('dayBreakdown').textContent = '';
+    return;
+  }
+  const gross = calculateDays(monthly, planned, full, reduced);
+  const result = payroll(gross, el('dayCredit').checked,el('dayMin').checked,prev);
+  el('dayGross').textContent = czk.format(gross);
+  el('dayNet').textContent = czk.format(result.net);
+  el('dayBreakdown').textContent = tr('Neproplacené pracovní dny: {n}', planned-full-reduced);
+  if (result.topUp) {
+    el('dayTopUp').hidden = false;
+    el('dayTopUp').textContent = tr('Zdravotní zahrnuje doplatek do minima {n}.', czk.format(result.topUp));
+  }
+}
+['daySalary','planned','fullDays','reducedDays','dayCredit','dayMin','dayPrevious'].forEach(id=>el(id).addEventListener('input',renderDays));
 ['salary','bonus','credit','minHealth','previous'].forEach(id=>el(id).addEventListener('input',render));
 el('cs').addEventListener('click',()=>setLanguage('cs'));
 el('ru').addEventListener('click',()=>setLanguage('ru'));
