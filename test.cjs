@@ -4,8 +4,10 @@ const fs = require('node:fs');
 const src = fs.readFileSync(require('node:path').join(__dirname, 'index.html'), 'utf8');
 const parts = [...src.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(x => x[1]);
 const nodes = new Map();
+const domIds = new Set([...src.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]));
 const checked = ['minHealth', 'credit', 'dayCredit', 'dayMin'];
 const field = id => {
+  if (!domIds.has(id)) return null;
   if (!nodes.has(id)) nodes.set(id, { value:'', checked:checked.includes(id), setAttribute(){}, addEventListener(_,fn){this.update=fn} });
   return nodes.get(id);
 };
