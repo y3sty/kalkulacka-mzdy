@@ -4,6 +4,8 @@ Zadej **hrubou měsíční mzdu bez bonusu** a volitelně **hrubý bonus**. Výs
 
 ## Spuštění
 
+[Otevřít kalkulačku online](https://y3sty.github.io/kalkulacka-mzdy/)
+
 Stáhni soubor [index.html](index.html) a otevři ho v prohlížeči. Není potřeba instalace, server ani přístup k internetu. Částky se neukládají ani neposílají. Stránku lze také nasadit na libovolný statický hosting bez sestavení.
 
 Výchozí nastavení: běžný český pracovní poměr za celý měsíc, podepsané Prohlášení poplatníka, uplatnění minima pro zdravotní pojištění. Jiné slevy, děti, nezdanitelné části základu, dohody a neobvyklé situace nejsou zahrnuty. Výpočet měsíční zálohy nenahrazuje roční zúčtování. Oficiální zdroje jsou přímo ve stránce.
